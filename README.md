@@ -84,6 +84,12 @@ It is published as the agents wrote it, with two disclosed differences listed in
 
 ---
 
+## Version
+
+**0.1.0, an early preview.** Built and tested by one person over six runs. Expect changes. See [`CHANGELOG.md`](CHANGELOG.md) for what is in it, its known limits, and what has not been tested yet.
+
+---
+
 ## Credit and licence
 
 Created by **Graham Little**.
