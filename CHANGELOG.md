@@ -8,7 +8,7 @@ Three scientific cases were run (Surgisphere, Study 329, the 1998 Lancet MMR pap
 
 ### Added
 
-- **PDF reading** (`read_pdf` in the `investigate-media` mod, given to the reader and the source vetter). One PDF up to 4 MB, by its direct address or from `operator-media/`. The text is taken out page by page by poppler's `pdftotext` inside the same macOS sandbox as the video decoder, with no network. A remote file is written to the mod's temporary folder, read, and deleted. The document's own fields (title, author, program, dates) are returned as untrusted data. Up to 3 pages per call can be shown as pictures, which is the only way a scanned PDF is read. Needs poppler (`pdfinfo`, `pdftotext`, `pdftoppm`) on your PATH.
+- **PDF reading** (`read_pdf` in the `investigate-media` mod, given to the reader and the source vetter). One PDF up to 4 MB, by its direct address or from `operator-media/`. The text is taken out page by page by poppler's `pdftotext` inside the same macOS sandbox as the video decoder, with no network. A remote file is written to the mod's temporary folder, read, and deleted. The document's own fields (title, author, program, dates) are returned as untrusted data. Up to 3 pages per call can be shown as pictures, which is the only way a scanned PDF is read. Needs poppler (`pdfinfo`, `pdftotext`, `pdftoppm`) on your PATH. After its first real run (a rerun of the 1998 Lancet paper case, about 160 calls) it was changed: 10 pages a call by default so an answer fits what an agent can see; a fetched file is held in memory for 20 minutes so that reading a long document is one download, not one per call; a `find` option searches the whole document for a term and returns pages and passages; a file over 4 MB is now reported as that, apart from other failures; and a call that asks for page pictures gets less text, because a picture limits how much text can come with it.
 - **Three example reports** under `examples/`, with a README each that says what the run could not read.
 - **`build_report.py --check-claims <file>`**: lists claims that join more than one statement before any reader goes out.
 - **A banner field** (`meta.notice`) shown at the top of a report, and links that open a report on a named tab (`#tab-sources`).
@@ -40,7 +40,7 @@ Everything listed under 0.1.0 still holds, except that PDFs up to 4 MB can now b
 
 ### Not yet tested
 
-- **`read_pdf` inside a real investigation.** It passed its unit tests, a run by hand inside the sandbox, and live calls on two public PDFs and three addresses it should refuse; the three example reports were made before it existed.
+- **`read_pdf` after its changes.** It was used in one real investigation, which led to the changes listed above; the changed tool has unit tests but has not yet been through a full run. The three published science examples were made before it existed.
 - Installation by anyone other than the author, and the generic path in any other agent. Both as for 0.1.0.
 - Court-ruling investigations as the main subject.
 - Operator-supplied media and notes inside a real run.

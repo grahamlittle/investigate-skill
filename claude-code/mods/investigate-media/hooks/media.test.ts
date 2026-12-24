@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { clean, factsOf, fromBase64, isPdf, kindOf, localRefusal, metaText, pdfFacts, pdfPages, plainText, refusal, toBase64, videoSite, xPost } from './media'
+import { clean, factsOf, findTerm, fromBase64, isPdf, pdfFind, kindOf, localRefusal, metaText, pdfFacts, pdfPages, plainText, refusal, toBase64, videoSite, xPost } from './media'
 
 const le16 = (n: number): number[] => [n & 255, (n >> 8) & 255]
 const le32 = (n: number): number[] => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255]
@@ -155,6 +155,25 @@ test('extracted text is labelled by page, cleaned and cut at the limit', async (
   expect(long.text.length).toBeLessThanOrEqual(4100)
   expect(long.shown).toBeLessThan(10)
   expect(pdfPages(42, 1).text).toBe('')
+})
+
+test('a term is found by page, whatever its case and line breaks', async () => {
+  const doc = 'The Panel found the data were not\nFALSIFIED in any way.\n\fNothing here.\n\fFalsified twice: falsified.\u200b\n\f'
+  const found = pdfFind(doc, findTerm('  Falsified '))
+
+  expect(found.pages).toBe(3)
+  expect(found.total).toBe(3)
+  expect(found.perPage).toEqual([{ page: 1, count: 1 }, { page: 3, count: 2 }])
+  expect(found.hits[0].text).toContain('not FALSIFIED in any way')
+  expect(pdfFind(doc, findTerm('were not falsified')).total).toBe(1)
+  expect(pdfFind(doc, findTerm('fabricated')).total).toBe(0)
+  expect(pdfFind('x'.repeat(50) + ' needle ' + 'y'.repeat(500), 'needle').hits[0].text.length).toBeLessThan(250)
+  expect(pdfFind(('needle \f').repeat(100), 'needle', 5).hits.length).toBe(5)
+  expect(pdfFind(('needle \f').repeat(100), 'needle', 5).total).toBe(100)
+  expect(findTerm('a')).toBe('')
+  expect(findTerm('x'.repeat(81))).toBe('')
+  expect(findTerm(42)).toBe('')
+  expect(pdfFind(42, 'needle').pages).toBe(0)
 })
 
 test('base64 survives a round trip', async () => {

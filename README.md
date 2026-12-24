@@ -48,7 +48,7 @@ It was built on one assumption: **the web is now written partly for AI agents.**
 - **The same test for every side.** Official, mainstream, corporate, activist and contrarian sources get the same standard. "False" needs a named record that contradicts the statement, and describes the statement, never the motive.
 - **The AI reports on itself.** Each report records what the AI expected before reading, any wording it softened, any line of enquiry it declined, and where an independent second pass disagreed.
 - **Images and video without downloads.** Images are held in memory and never saved. Video frames are decoded inside a locked-down sandbox. Nothing is downloaded from a video site.
-- **PDFs read in a sandbox.** A PDF's text is taken out by a decoder that has no network and can read nothing else on the machine. The file is deleted straight after, and its text is treated as untrusted like any page.
+- **PDFs read in a sandbox.** A PDF's text is taken out by a decoder that has no network and can read nothing else on the machine. The copy on disk is deleted straight after, and its text is treated as untrusted like any page.
 
 <p align="center">
   <img src="docs/assets/inv-pane.png" alt="The live pane during a run: stage track, activity map with the lead in the centre, agents by wave, and the claims" width="420">
