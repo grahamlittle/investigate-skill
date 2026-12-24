@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong><a href="https://grahamlittle.github.io/investigate-skill/">▶ View the live page</a></strong> ·
-  <strong><a href="https://grahamlittle.github.io/investigate-skill/example/report.html">Open the example report</a></strong>
+  <strong><a href="https://grahamlittle.github.io/investigate-skill/example/report.html">Open an example report</a></strong> ·
+  <strong><a href="#the-examples">All four examples</a></strong>
 </p>
 
 An AI skill that takes a news event, a historical event, a scientific claim or a court decision and checks it: what can be stated as fact, who said what, which sources can carry weight, and how the story was shaped.
@@ -47,6 +48,7 @@ It was built on one assumption: **the web is now written partly for AI agents.**
 - **The same test for every side.** Official, mainstream, corporate, activist and contrarian sources get the same standard. "False" needs a named record that contradicts the statement, and describes the statement, never the motive.
 - **The AI reports on itself.** Each report records what the AI expected before reading, any wording it softened, any line of enquiry it declined, and where an independent second pass disagreed.
 - **Images and video without downloads.** Images are held in memory and never saved. Video frames are decoded inside a locked-down sandbox. Nothing is downloaded from a video site.
+- **PDFs read in a sandbox.** A PDF's text is taken out by a decoder that has no network and can read nothing else on the machine. The file is deleted straight after, and its text is treated as untrusted like any page.
 
 <p align="center">
   <img src="docs/assets/inv-pane.png" alt="The live pane during a run: stage track, activity map with the lead in the centre, agents by wave, and the claims" width="420">
@@ -58,7 +60,7 @@ It was built on one assumption: **the web is now written partly for AI agents.**
 
 - **Hear.** No audio is heard and speech is not transcribed. Words come only from published transcripts and caption tracks.
 - **Watch.** Video is seen as still frames, or as the few preview images a video site publishes.
-- **Read everything.** Many news sites, official PDFs and social networks block automated readers. A report lists what was blocked.
+- **Read everything.** Many news sites, journals and social networks block automated readers, and PDFs over 4 MB are not read. A scanned PDF is read only by looking at a few pages as pictures. A report lists what was blocked.
 - **Tell a good fake from the real thing.** Images are examined by looking. There is no forensic analysis and no reverse image search.
 - **Be neutral by nature.** The model has defaults it cannot fully inspect. The report shows where they may have mattered; it cannot remove them.
 - **Replace a person.** Nobody is contacted, nothing is verified on the ground, and no human checks the output.
@@ -69,24 +71,39 @@ It was built on one assumption: **the web is now written partly for AI agents.**
 
 | You use… | Go to | What you get |
 |----------|-------|--------------|
-| **Claude Code** (CLI or desktop app) | [`claude-code/`](claude-code/) | The full skill: quarantined agents, the report builder, and two optional mods (live pane, image and video tools) |
+| **Claude Code** (CLI or desktop app) | [`claude-code/`](claude-code/) | The full skill: quarantined agents, the report builder, and two optional mods (live pane; image, video and PDF tools) |
 | **Another agent** (OpenCode, Codex, Gemini CLI, or similar) | [`generic/`](generic/) | The method as one prompt, plus the report builder. The protections depend on your agent's own sub-agent and tool controls |
 
 Each folder has its own `SETUP.md`.
 
 ---
 
-## The example
+## The examples
 
-[`examples/hind-rajab/`](examples/hind-rajab/) holds a complete report on the death of Hind Rajab in Gaza City in January 2024: 15 claims, 29 sources, three waves, images and video-site previews examined. It was chosen because it is a hard case: recent, disputed, and argued over by parties on several sides.
+Four complete reports, each with its data file and a note on what it could not read.
 
-It is published as the agents wrote it, with two disclosed differences listed in its own limits. **It is a sample of what the skill produces, not a finding by the author of this repository.** Its own limits section lists the many primary records the agents could not read. Read it with that in mind, and check any point at its source.
+| Case | Kind | The report's overall line |
+|---|---|---|
+| [The death of Hind Rajab, Gaza City, 2024](examples/hind-rajab/) | News, recent and disputed | "Core events established; attribution probable; accountability unsettled" |
+| [Surgisphere and two retracted COVID-19 papers, 2020](examples/surgisphere/) | Science: data nobody could verify | "Withdrawn as unverifiable, not adjudicated as fabricated" |
+| [Study 329, the 2001 paroxetine trial paper](examples/gsk-study-329/) | Science: a company-funded trial | "Outcome reporting largely supported by the records read; authorship partly supported; motive not examined" |
+| [The 1998 Lancet paper on MMR vaccine and autism](examples/wakefield-mmr/) | Science: a retracted paper | "Retraction and misconduct findings confirmed; data falsification not adjudicated" |
+
+<p align="center">
+  <img src="docs/assets/ex-surgisphere.png" alt="Summary of the Surgisphere report" width="270">
+  <img src="docs/assets/ex-study-329.png" alt="Claims tab of the Study 329 report" width="270">
+  <img src="docs/assets/ex-wakefield.png" alt="Summary of the 1998 Lancet paper report" width="270">
+</p>
+
+The three science cases were chosen to test one habit: keeping apart what a court, regulator or journal decided and what commentators say. In each, the report confirms what the records it reached confirm and stops there, even where the common account goes further. That is a statement about the records read, not a defence of any paper. All three were run before the skill could read PDFs, so their largest gaps are official documents that were never opened.
+
+Each report is published as the agents wrote it, with every difference from the run's own output listed in its limits and in the example's README. **They are samples of what the skill produces, not findings by the author of this repository, and no person checked them.** Read each with its limits in mind, and check any point at its source.
 
 ---
 
 ## Version
 
-**0.1.0, an early preview.** Built and tested by one person over six runs. Expect changes. See [`CHANGELOG.md`](CHANGELOG.md) for what is in it, its known limits, and what has not been tested yet.
+**0.2.0, an early preview.** Built and tested by one person over nine runs. Expect changes. See [`CHANGELOG.md`](CHANGELOG.md) for what changed, the known limits, and what has not been tested yet.
 
 ---
 

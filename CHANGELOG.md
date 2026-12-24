@@ -2,6 +2,45 @@
 
 All notable changes to this project are recorded here. Versions follow [semantic versioning](https://semver.org/). While the version is below 1.0.0, anything may change between releases.
 
+## 0.2.0 (2026-12-24)
+
+Three scientific cases were run (Surgisphere, Study 329, the 1998 Lancet MMR paper). This release holds what they showed was missing, and the three reports as examples.
+
+### Added
+
+- **PDF reading** (`read_pdf` in the `investigate-media` mod, given to the reader and the source vetter). One PDF up to 4 MB, by its direct address or from `operator-media/`. The text is taken out page by page by poppler's `pdftotext` inside the same macOS sandbox as the video decoder, with no network. A remote file is written to the mod's temporary folder, read, and deleted. The document's own fields (title, author, program, dates) are returned as untrusted data. Up to 3 pages per call can be shown as pictures, which is the only way a scanned PDF is read. Needs poppler (`pdfinfo`, `pdftotext`, `pdftoppm`) on your PATH.
+- **Three example reports** under `examples/`, with a README each that says what the run could not read.
+- **`build_report.py --check-claims <file>`**: lists claims that join more than one statement before any reader goes out.
+- **A banner field** (`meta.notice`) shown at the top of a report, and links that open a report on a named tab (`#tab-sources`).
+- **`ledger/records.md`**: the builder now writes the past record of every source in the ledger as one readable file.
+
+### Changed
+
+- **A publisher's terms about AI use are flagged, not capped.** A page footer that says "this content may not be used by AI systems" tells the reader nothing about the story and asks it to do nothing. It is logged as kind `terms`. The kinds are now `injection` (capped), `ad`, `terms` (flagged), `notice` (a lookup service) and `tool` (the reader's own tool).
+- **"What a document itself states" can be Established** when the notice or abstract that states it was read, even though the full document was not. A claim about what a paper found still needs more than its abstract.
+- **Scientific checklist**: what the paper itself says against what was said about it in public; the protocol against the paper for trials older than registries; case records against the paper; each numerical inconsistency raised after publication; who operates the sites that host the documents; the retraction notice read in its own words ("could not verify", "unreliable", "misconduct" and "fabricated" are different findings); and formal findings, with who decided, about whom and whether it was overturned.
+- **Judges are given the full path of every evidence file**, after a second pass missed a file it was given as a range.
+- **The lead ends its turn while agents work** and keeps a list of hosts that refused the readers, which later readers are told to avoid.
+- Long labels in report tables now wrap.
+
+### Known limits
+
+Everything listed under 0.1.0 still holds, except that PDFs up to 4 MB can now be read. In addition:
+
+- PDFs over 4 MB are not read. Many court bundles and regulator reviews are larger.
+- A scanned PDF is read only by looking at page pictures, three at a time, which is slow and can misread small print. There is no OCR.
+- The PDF tool cannot tell visible text from text hidden on the page. Both come out the same.
+- The PDF sandbox is macOS only. On other systems the decoder runs without one and the tool says so.
+- Journals' own pages and most major news sites still refuse the readers, so a paper is often read as an index copy or an abstract.
+- The source ledger grows with every run and is not pruned.
+
+### Not yet tested
+
+- **`read_pdf` inside a real investigation.** It passed its unit tests and a run by hand inside the sandbox; the three example reports were made before it existed.
+- Installation by anyone other than the author, and the generic path in any other agent. Both as for 0.1.0.
+- Court-ruling investigations as the main subject.
+- Operator-supplied media and notes inside a real run.
+
 ## 0.1.0 (2026-12-24)
 
 First public release. Early: built and tested by one person over six runs. Treat it as a preview.
