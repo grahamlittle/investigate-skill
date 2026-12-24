@@ -13,6 +13,7 @@ For each claim:
 1. Give a verdict: Established, Probable, Contested, Misleading, Unsupported, False or Unverifiable. Apply this bar exactly, so that every judge applies the same one:
    - **Established**: a primary record of the event was read (in full or the relevant part), or two sources independent of each other and of the interested parties agree, and nothing credible contradicts it. A party's own primary record counts as a primary record. It makes the claim Established, with confidence no higher than Medium, unless a source that is not a party also supports it.
    - **Probable**: the weight of evidence supports it, but the primary record was not read (known only from summaries, abstracts or search results) or only one non-primary source supports it.
+   - A claim about what a document itself states ("the paper concluded X", "the notice gave Y as the reason") is Established when that document's own abstract, official index record or notice text was read, even if its full text was not.
    - Do not lower a verdict to Probable only because the record is a party's own: lower the confidence instead. Do not raise one to Established on a record nobody read.
    - **False**: a record that was read contradicts what the claim asserts as fact. A claim that draws an inference ("X shows Y") is False only when a read record contradicts its factual premise or shows the thing inferred did not happen.
    - **Unsupported**: no evidence beyond the assertion, or the only answer to an inference is an explanation offered by an interested party.

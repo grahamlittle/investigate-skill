@@ -54,7 +54,7 @@ Each record: `date`, `text`, `status` (`adjudicated`, `observed`, `allegation`),
 | False | bad | Contradicted by a primary record |
 | Unverifiable | dim | Cannot be checked with what is reachable |
 
-The line between Established and Probable, applied the same way by the lead and every judge: a primary record that was read makes a claim Established, even when it is a party's own; a party's own record caps confidence at Medium until a non-party source supports it. A record known only from summaries, abstracts or search results makes a claim Probable at most.
+The line between Established and Probable, applied the same way by the lead and every judge: a primary record that was read makes a claim Established, even when it is a party's own; a party's own record caps confidence at Medium until a non-party source supports it. A record known only from summaries, abstracts or search results makes a claim Probable at most. One exception: a claim about what a document itself states ("the paper concluded X", "the notice gave Y as the reason") is Established when the document's own abstract, official index record or the notice text was read, even if the full text was not, because that text is the record for that narrow claim.
 
 The line between False and Unsupported, applied the same way by the lead and every judge: a claim is False when a record that was read contradicts what it asserts as fact (the camera settings on record, a measured dose, a dated document). A claim that draws an inference ("X shows Y") is False only when a read record contradicts the factual premise or shows the thing inferred did not happen; when the evidence only fails to support the inference, or the only answer to it is an explanation offered by a party, it is Unsupported.
 

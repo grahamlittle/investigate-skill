@@ -8,7 +8,7 @@ This path installs the full skill: the runbook, five restricted agents, the repo
 |---|---|---|
 | `skills/investigate/` | `~/.claude/skills/investigate/` | Yes |
 | `agents/inv-*.md` (five files) | `~/.claude/agents/` | Yes |
-| `mods/investigate-media/` | a folder of your choice | Optional: images, video frames, posts on X |
+| `mods/investigate-media/` | a folder of your choice | Optional: images, video frames, posts on X, PDFs |
 | `mods/investigate-pane/` | a folder of your choice | Optional: live activity pane, saves evidence files |
 
 Reports are written to `~/Documents/investigations/`. Nothing else on your machine is changed.
@@ -17,7 +17,7 @@ Reports are written to `~/Documents/investigations/`. Nothing else on your machi
 
 - **Claude Code** with sub-agents (the Agent tool) and web search and fetch.
 - **Python 3** for the report builder. It uses the standard library only.
-- For the mods: a recent Claude Code that loads mods (function hooks). The film tool also needs **ffmpeg** and **ffprobe** on your PATH, and runs them in a sandbox on macOS only.
+- For the mods: a recent Claude Code that loads mods (function hooks). The film tool also needs **ffmpeg** and **ffprobe** on your PATH, and the PDF tool needs **poppler** (`pdfinfo`, `pdftotext`, `pdftoppm`; on macOS, `brew install poppler`). Both run their decoders in a sandbox on macOS only.
 
 ## Install the skill and agents
 
@@ -64,7 +64,7 @@ Read "What the mods do on your machine" below first. Mods run code.
 
 3. Start a new session.
 
-Without the media mod the skill skips the image and video step and says so in the report. Without the pane mod the lead saves the evidence files itself, which is slower.
+Without the media mod the skill skips the image and video step, cannot read PDFs or posts on X, and says so in the report. Without the pane mod the lead saves the evidence files itself, which is slower.
 
 ## Use it
 
@@ -84,23 +84,25 @@ A full run uses about 30 agents and takes around an hour. A quick run uses about
 
 ## Sites the agents cannot read
 
-Major news sites, official PDFs and social networks often block automated readers. Two routes are yours:
+Major news sites, journals and social networks often block automated readers, and PDFs over 4 MB are not read. Two routes are yours:
 
-- **`operator-media/`** inside the run folder: screenshots or a video file you saved yourself. The image and film examiners can read them.
+- **`operator-media/`** inside the run folder: screenshots, a video file or a PDF you saved yourself. The image and film examiners and the readers can read them.
 - **`operator-notes.md`** inside the run folder: text you copied from a page the agents could not reach. It is treated as untrusted source material that you collected.
 
 The skill never asks for a password and never uses an account.
 
 ## What the mods do on your machine
 
-**`investigate-media`** registers four read-only tools, used only by the skill's agents:
+**`investigate-media`** registers five read-only tools, used only by the skill's agents:
 
 - `view_image`: fetches one image (JPEG, PNG, GIF or WebP, up to 4 MB) into memory, shows it to the agent, and reads the metadata embedded in the file. It is never written to disk. It can also read an image you placed in `operator-media/`.
 - `view_video`: runs `ffprobe` and `ffmpeg` on one media file to take up to 8 still frames and any caption track. On macOS they run under `sandbox-exec`: no forking, no writing outside one temporary folder under `~/.claude/investigate-media-tmp/`, no reading under your user folders, no access to services on your own machine. Frames are deleted after they are shown. On other systems there is no sandbox and the tool says so in its output.
 - `view_video_page`: for a YouTube or Vimeo page, fetches the site's public embed information and its preview images. The video is not downloaded or played.
 - `view_post`: fetches the text, account name and date of one post on X through X's public embed service. No account is used.
 
-All four refuse local and private network addresses. None posts, logs in, or sends anything about you.
+- `read_pdf`: fetches one PDF (up to 4 MB) into memory and checks that it is a PDF. It then writes it to a temporary folder under `~/.claude/investigate-media-tmp/`, runs poppler's `pdfinfo` and `pdftotext` on it (and `pdftoppm` for up to 3 pages shown as pictures), and deletes it. On macOS the decoders run under the same `sandbox-exec` rules as the video tool, with all network access denied as well. It can also read a PDF you placed in `operator-media/`, which it reads in place and does not delete. On other systems there is no sandbox and the tool says so in its output. A PDF is a complex format and decoders have had security flaws: the sandbox is there so that a hostile file has nothing to reach, and you should keep poppler up to date.
+
+All five refuse local and private network addresses. None posts, logs in, or sends anything about you.
 
 **`investigate-pane`** opens a pane when the skill starts. It:
 

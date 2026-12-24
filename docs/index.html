@@ -13,7 +13,7 @@
   <h1>Investigate</h1>
   <p class="lead">Give it a news event, a scientific claim or a court decision. It works out what can be stated as fact, who said what, which sources can carry weight, and how the story was shaped.</p>
   <p class="actions">
-    <a class="btn primary" href="example/report.html">Open the example report</a>
+    <a class="btn primary" href="#examples">Open an example report</a>
     <a class="btn" href="https://github.com/grahamlittle/investigate-skill">Get it on GitHub</a>
   </p>
   <p class="warn"><b>Read this first.</b> Reports are written by AI agents. They can be wrong, they cannot hear audio or watch video, and many major sites block them. A report is a structured starting point for your own checking, not a verdict.</p>
@@ -36,6 +36,7 @@
       <div class="card"><h3>Scores are computed</h3><p>A source's score comes from six ratings and fixed caps, worked out by a script. No page and no agent can talk it up.</p></div>
       <div class="card"><h3>Three blind waves</h3><p>Readers start from the record, from the contrary case, and from outside the story's own language and bloc. A separate judge rules on each.</p></div>
       <div class="card"><h3>Copies count once</h3><p>Coverage that repeats one origin is one source. Sources tied by owner, funder or commission are shown as linked.</p></div>
+      <div class="card"><h3>Files opened in a sandbox</h3><p>Video frames and PDF text are taken out by decoders that have no network and can read nothing else on the machine. Images are held in memory only.</p></div>
       <div class="card"><h3>It reports on itself</h3><p>What the AI expected before reading, wording it softened, enquiries it declined, and where a second pass disagreed are all in the report.</p></div>
     </div>
   </section>
@@ -60,17 +61,28 @@
     <ul>
       <li><b>Hear.</b> No audio is heard. Words come only from published transcripts and caption tracks.</li>
       <li><b>Watch.</b> Video is seen as still frames, or as the preview images a video site publishes.</li>
-      <li><b>Read everything.</b> Many news sites, official PDFs and social networks block automated readers. Each report lists what was blocked.</li>
+      <li><b>Read everything.</b> Many news sites, journals and social networks block automated readers, and PDFs over 4 MB are not read. Each report lists what was blocked.</li>
       <li><b>Spot a good fake.</b> Images are examined by looking. There is no forensic analysis.</li>
       <li><b>Be neutral by nature.</b> The model has defaults it cannot fully inspect. The report shows where they may have mattered.</li>
       <li><b>Replace a person.</b> Nobody is contacted and no human checks the output.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>The example</h2>
-    <p>The <a href="example/report.html">example report</a> covers the death of Hind Rajab in Gaza City in January 2024. It was chosen because it is hard: recent, disputed, and resting largely on audio and video the agents cannot reach.</p>
-    <p class="warn">It is a sample of what the skill produces, published as the agents wrote it. It is not a finding by the author and no person checked it. Its own limits tab lists the many primary records the agents could not read.</p>
+  <section id="examples">
+    <h2>The examples</h2>
+    <p>Four complete reports. One is a recent, disputed news event. Three are scientific papers, chosen to test one habit: keeping apart what a court, regulator or journal decided and what commentators say.</p>
+    <div class="grid two">
+      <div class="card"><h3><a href="example/report.html">The death of Hind Rajab, Gaza City, 2024</a></h3><p>News. Recent, disputed, and resting largely on audio and video the agents cannot reach.</p><p><i>Core events established; attribution probable; accountability unsettled.</i></p></div>
+      <div class="card"><h3><a href="examples/surgisphere/report.html">Surgisphere and two retracted COVID-19 papers, 2020</a></h3><p>Science. Two papers built on a database nobody could verify.</p><p><i>Withdrawn as unverifiable, not adjudicated as fabricated.</i></p></div>
+      <div class="card"><h3><a href="examples/gsk-study-329/report.html">Study 329, the 2001 paroxetine trial paper</a></h3><p>Science. A company-funded trial and a later reanalysis.</p><p><i>Outcome reporting largely supported by the records read; authorship partly supported; motive not examined.</i></p></div>
+      <div class="card"><h3><a href="examples/wakefield-mmr/report.html">The 1998 Lancet paper on MMR vaccine and autism</a></h3><p>Science. A retracted paper and the findings against its lead author.</p><p><i>Retraction and misconduct findings confirmed; data falsification not adjudicated.</i></p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="assets/ex-surgisphere.png" alt="Summary of the Surgisphere report"><figcaption>Surgisphere: the summary, with the banner every published example carries.</figcaption></figure>
+      <figure><img src="assets/ex-study-329.png" alt="Claims tab of the Study 329 report"><figcaption>Study 329: each claim with the verdict of each of the three waves.</figcaption></figure>
+      <figure><img src="assets/ex-wakefield.png" alt="Summary of the 1998 Lancet paper report"><figcaption>The 1998 Lancet paper: what the deciding bodies found, in their own words.</figcaption></figure>
+    </div>
+    <p class="warn">These are samples of what the skill produces, published as the agents wrote them. They are not findings by the author and no person checked them. Each confirms what the records it reached confirm and stops there: that is a statement about the records read, not a defence of any paper. The three science reports were made before the skill could read PDFs, so their largest gaps are official documents that were never opened. Each report's limits tab lists what could not be read.</p>
   </section>
 
   <section>
