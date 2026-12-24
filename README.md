@@ -86,8 +86,8 @@ Four complete reports, each with its data file and a note on what it could not r
 |---|---|---|
 | [The death of Hind Rajab, Gaza City, 2024](examples/hind-rajab/) | News, recent and disputed | "Core events established; attribution probable; accountability unsettled" |
 | [Surgisphere and two retracted COVID-19 papers, 2020](examples/surgisphere/) | Science: data nobody could verify | "Withdrawn as unverifiable, not adjudicated as fabricated" |
-| [Study 329, the 2001 paroxetine trial paper](examples/gsk-study-329/) | Science: a company-funded trial | "Outcome reporting largely supported by the records read; authorship partly supported; motive not examined" |
-| [The 1998 Lancet paper on MMR vaccine and autism](examples/wakefield-mmr/) | Science: a retracted paper | "Retraction and misconduct findings confirmed; data falsification not adjudicated" |
+| [Study 329, the 2001 paroxetine trial paper](examples/gsk-study-329/) | Science: a company-funded trial | "Efficacy reporting departs from the protocol; named authors' conduct not adjudicated" |
+| [The 1998 Lancet paper on MMR vaccine and autism](examples/wakefield-mmr/) | Science: a retracted paper | "Retraction and misconduct findings confirmed from the records; no court or regulator finding that the data were falsified" |
 
 <p align="center">
   <img src="docs/assets/ex-surgisphere.png" alt="Summary of the Surgisphere report" width="270">
@@ -95,7 +95,7 @@ Four complete reports, each with its data file and a note on what it could not r
   <img src="docs/assets/ex-wakefield.png" alt="Summary of the 1998 Lancet paper report" width="270">
 </p>
 
-The three science cases were chosen to test one habit: keeping apart what a court, regulator or journal decided and what commentators say. In each, the report confirms what the records it reached confirm and stops there, even where the common account goes further. That is a statement about the records read, not a defence of any paper. All three were run before the skill could read PDFs, so their largest gaps are official documents that were never opened.
+The three science cases were chosen to test one habit: keeping apart what a court, regulator or journal decided and what commentators say. In each, the report confirms what the records it reached confirm and stops there, even where the common account goes further. That is a statement about the records read, not a defence of any paper. The Study 329 and Lancet reports are second runs, made once the skill could read PDFs: each folder holds a comparison with its first run, showing which verdicts moved because a document could at last be opened. The Surgisphere report was made before PDF reading and has not been rerun, so its largest gaps are official documents that were never opened.
 
 Each report is published as the agents wrote it, with every difference from the run's own output listed in its limits and in the example's README. **They are samples of what the skill produces, not findings by the author of this repository, and no person checked them.** Read each with its limits in mind, and check any point at its source.
 
@@ -103,7 +103,7 @@ Each report is published as the agents wrote it, with every difference from the 
 
 ## Version
 
-**0.2.0, an early preview.** Built and tested by one person over nine runs. Expect changes. See [`CHANGELOG.md`](CHANGELOG.md) for what changed, the known limits, and what has not been tested yet.
+**0.2.0, an early preview.** Built and tested by one person over eleven runs. Expect changes. See [`CHANGELOG.md`](CHANGELOG.md) for what changed, the known limits, and what has not been tested yet.
 
 ---
 
