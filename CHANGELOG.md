@@ -23,6 +23,10 @@ Three scientific cases were run (Surgisphere, Study 329, the 1998 Lancet MMR pap
 - **The lead ends its turn while agents work** and keeps a list of hosts that refused the readers, which later readers are told to avoid.
 - Long labels in report tables now wrap.
 
+### Fixed
+
+- The video tool left an empty temporary folder behind when it refused a file after probing it. It now removes it.
+
 ### Known limits
 
 Everything listed under 0.1.0 still holds, except that PDFs up to 4 MB can now be read. In addition:
@@ -36,7 +40,7 @@ Everything listed under 0.1.0 still holds, except that PDFs up to 4 MB can now b
 
 ### Not yet tested
 
-- **`read_pdf` inside a real investigation.** It passed its unit tests and a run by hand inside the sandbox; the three example reports were made before it existed.
+- **`read_pdf` inside a real investigation.** It passed its unit tests, a run by hand inside the sandbox, and live calls on two public PDFs and three addresses it should refuse; the three example reports were made before it existed.
 - Installation by anyone other than the author, and the generic path in any other agent. Both as for 0.1.0.
 - Court-ruling investigations as the main subject.
 - Operator-supplied media and notes inside a real run.
