@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigate: an AI skill for checking events, claims and sources</title>
+<meta name="description" content="An AI skill that checks a news event, scientific claim or court decision: facts, a timeline, who said what, scored sources, and how the story was shaped. Built to resist being steered by the web.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">An open skill for AI agents</p>
+  <h1>Investigate</h1>
+  <p class="lead">Give it a news event, a scientific claim or a court decision. It works out what can be stated as fact, who said what, which sources can carry weight, and how the story was shaped.</p>
+  <p class="actions">
+    <a class="btn primary" href="example/report.html">Open the example report</a>
+    <a class="btn" href="https://github.com/grahamlittle/investigate-skill">Get it on GitHub</a>
+  </p>
+  <p class="warn"><b>Read this first.</b> Reports are written by AI agents. They can be wrong, they cannot hear audio or watch video, and many major sites block them. A report is a structured starting point for your own checking, not a verdict.</p>
+</header>
+
+<main>
+  <figure><img src="assets/inv-summary.png" alt="Summary tab of a report: overall verdict, three waves, claim counts"><figcaption>The summary: an overall verdict, how the three waves agreed, what can be stated as fact.</figcaption></figure>
+
+  <section>
+    <h2>Why it exists</h2>
+    <p>The web is now written partly for AI agents. Pages carry instructions aimed at assistants. "Institutes" appear weeks before the story they confirm. Twenty articles repeat one press release and look like twenty confirmations. An agent that simply reads and summarises can be steered without noticing.</p>
+    <p>This skill is built around not being steered, and around showing its working so you can check it.</p>
+  </section>
+
+  <section>
+    <h2>How it protects itself</h2>
+    <div class="grid">
+      <div class="card"><h3>Quarantined readers</h3><p>Pages are read only by sub-agents that can search and fetch and nothing else. An injected instruction has nothing to act with. The lead never opens a page.</p></div>
+      <div class="card"><h3>Injection is evidence</h3><p>Text aimed at an AI, in a page, an image, a caption track, a post or a metadata field, is quoted and counted against its source. It is never followed.</p></div>
+      <div class="card"><h3>Scores are computed</h3><p>A source's score comes from six ratings and fixed caps, worked out by a script. No page and no agent can talk it up.</p></div>
+      <div class="card"><h3>Three blind waves</h3><p>Readers start from the record, from the contrary case, and from outside the story's own language and bloc. A separate judge rules on each.</p></div>
+      <div class="card"><h3>Copies count once</h3><p>Coverage that repeats one origin is one source. Sources tied by owner, funder or commission are shown as linked.</p></div>
+      <div class="card"><h3>It reports on itself</h3><p>What the AI expected before reading, wording it softened, enquiries it declined, and where a second pass disagreed are all in the report.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What a report shows</h2>
+    <div class="shots">
+      <figure><img src="assets/inv-timeline.png" alt="Timeline tab"><figcaption>Timeline: events, publications, narrative shifts and source red flags on one line.</figcaption></figure>
+      <figure><img src="assets/inv-coverage.png" alt="Who said what tab"><figcaption>Who said what: each statement measured against the record, with clusters of copied or linked coverage.</figcaption></figure>
+      <figure><img src="assets/inv-claims.png" alt="Claims tab"><figcaption>Claims: a verdict and confidence for each, and what each of the three waves found.</figcaption></figure>
+      <figure><img src="assets/inv-sources.png" alt="Sources tab"><figcaption>Sources: every one scored, with the breakdown, identity checks and past record.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Watching a run</h2>
+    <figure class="narrow"><img src="assets/inv-pane.png" alt="The live pane during a run"><figcaption>In Claude Code an optional pane shows the run live: the stage, a map with the lead in the centre and one station per kind of agent, each agent's task, and the claims as they are decided.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>What it cannot do</h2>
+    <ul>
+      <li><b>Hear.</b> No audio is heard. Words come only from published transcripts and caption tracks.</li>
+      <li><b>Watch.</b> Video is seen as still frames, or as the preview images a video site publishes.</li>
+      <li><b>Read everything.</b> Many news sites, official PDFs and social networks block automated readers. Each report lists what was blocked.</li>
+      <li><b>Spot a good fake.</b> Images are examined by looking. There is no forensic analysis.</li>
+      <li><b>Be neutral by nature.</b> The model has defaults it cannot fully inspect. The report shows where they may have mattered.</li>
+      <li><b>Replace a person.</b> Nobody is contacted and no human checks the output.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The example</h2>
+    <p>The <a href="example/report.html">example report</a> covers the death of Hind Rajab in Gaza City in January 2024. It was chosen because it is hard: recent, disputed, and resting largely on audio and video the agents cannot reach.</p>
+    <p class="warn">It is a sample of what the skill produces, published as the agents wrote it. It is not a finding by the author and no person checked it. Its own limits tab lists the many primary records the agents could not read.</p>
+  </section>
+
+  <section>
+    <h2>Get it</h2>
+    <div class="grid two">
+      <div class="card"><h3>Claude Code</h3><p>The full skill: quarantined agents, the report builder, and two optional mods.</p><p><a href="https://github.com/grahamlittle/investigate-skill/blob/main/claude-code/SETUP.md">Setup guide</a></p></div>
+      <div class="card"><h3>Another agent</h3><p>The method as one prompt, plus the report builder. Protection depends on your agent's own tool controls.</p><p><a href="https://github.com/grahamlittle/investigate-skill/blob/main/generic/SETUP.md">Setup guide</a></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Created by Graham Little. MIT licence. Provided as is: you are responsible for how you use what it produces.</p>
+</footer>
+</body>
+</html>

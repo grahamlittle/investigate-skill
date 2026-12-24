@@ -1,0 +1,6 @@
+{
+  "name": "investigate-pane",
+  "version": "0.1.0",
+  "description": "A display-only pane that shows the live activity of an investigate skill run: stage, agents out per wave, claims and alert counts.",
+  "types": "./types/index.d.ts"
+}

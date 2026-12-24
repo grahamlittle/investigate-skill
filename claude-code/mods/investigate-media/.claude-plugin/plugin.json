@@ -1,0 +1,5 @@
+{
+  "name": "investigate-media",
+  "version": "0.1.0",
+  "description": "Two narrow tools for the investigate skill's media agents: view one remote image (held in memory, never saved) with its embedded metadata, and view still frames and captions of one remote video through ffmpeg."
+}
