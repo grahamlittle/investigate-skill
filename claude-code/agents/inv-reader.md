@@ -42,7 +42,7 @@ TASK: <the line of enquiry, restated>
 PAGE 1
 URL:
 FETCH: ok | blocked | paywall | error
-READ DEPTH: full text | part (say which, for a PDF the page numbers) | abstract only | search summary only
+READ DEPTH: original, in full (a PDF read with `read_pdf`, all pages) | original, in part (the page numbers) | extraction of the whole page (the fetch tool's account of a web page: a summary, not the text) | extraction of part | abstract only | search summary only
 ALTERNATES TRIED: <other hosts or versions of this record you tried, and what happened> or none needed
 PUBLISHER / AUTHOR:
 AUTHOR STAKE / OTHER WORKS: <what else the author or publisher sells, argues or is paid for on this subject, as far as the page or one search shows; "not checked" if you did not look>
